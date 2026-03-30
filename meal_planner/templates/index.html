@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>NutriPlan — Meal Planner & Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<!-- ═══════════ LANDING ═══════════ -->
+<div id="page-landing" class="page active">
+  <div class="landing-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <header class="landing-header">
+    <div class="logo">Nutri<span>Plan</span></div>
+    <button class="btn-ghost" onclick="showPage('page-foods')">🥦 Food Database</button>
+  </header>
+  <div class="landing-hero">
+    <p class="landing-eyebrow">Your personal nutrition command centre</p>
+    <h1 class="landing-title">Plan.<br>Track.<br>Thrive.</h1>
+    <div class="landing-cards">
+      <div class="lcard" onclick="showPage('page-planner')">
+        <div class="lcard-icon">📅</div>
+        <h2>Calorie Logger</h2>
+        <p>Plan meals for the next 2 weeks — log breakfast, snacks, lunch & dinner with full macro breakdowns.</p>
+        <div class="lcard-arrow">→</div>
+      </div>
+      <div class="lcard" onclick="showPage('page-tracker')">
+        <div class="lcard-icon">📊</div>
+        <h2>Calorie Tracker</h2>
+        <p>Analyse past consumption — pick any date range and see your calorie & macro history at a glance.</p>
+        <div class="lcard-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PLANNER ═══════════ -->
+<div id="page-planner" class="page">
+  <div class="app-header">
+    <button class="back-btn" onclick="showPage('page-landing')">← Back</button>
+    <h1 class="app-title">📅 Meal Logger <span>— Next 14 Days</span></h1>
+    <button class="btn-ghost" onclick="showPage('page-foods')">🥦 Manage Foods</button>
+  </div>
+  <div class="planner-layout">
+    <!-- Calendar strip -->
+    <div class="cal-strip" id="cal-strip"></div>
+    <!-- Day detail -->
+    <div class="day-panel" id="day-panel">
+      <div class="day-panel-empty">
+        <div class="dep-icon">👈</div>
+        <p>Select a day from the calendar to start logging meals</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TRACKER ═══════════ -->
+<div id="page-tracker" class="page">
+  <div class="app-header">
+    <button class="back-btn" onclick="showPage('page-landing')">← Back</button>
+    <h1 class="app-title">📊 Calorie Tracker <span>— Past History</span></h1>
+  </div>
+  <div class="tracker-layout">
+    <div class="tracker-controls card">
+      <h3>Select Date Range</h3>
+      <div class="range-row">
+        <label>From<input type="date" id="tr-from"/></label>
+        <label>To<input type="date" id="tr-to"/></label>
+        <button class="btn-primary" onclick="loadTracker()">Analyse →</button>
+      </div>
+    </div>
+    <div id="tracker-results"></div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOD DATABASE ═══════════ -->
+<div id="page-foods" class="page">
+  <div class="app-header">
+    <button class="back-btn" onclick="history.back ? showPage(window._prevPage||'page-landing') : showPage('page-landing')">← Back</button>
+    <h1 class="app-title">🥦 Food Database</h1>
+    <button class="btn-primary" onclick="openFoodModal()">+ Add Food</button>
+  </div>
+  <div class="foods-layout">
+    <div class="foods-search-bar">
+      <input type="text" id="foods-search" placeholder="Search foods…" oninput="renderFoodsTable()"/>
+    </div>
+    <div class="table-wrap">
+      <table class="foods-table">
+        <thead><tr>
+          <th>Food Name</th><th>Cal /100g</th><th>Protein</th><th>Carbs</th><th>Fat</th><th></th>
+        </tr></thead>
+        <tbody id="foods-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOD MODAL ═══════════ -->
+<div id="food-modal" class="modal-overlay" onclick="if(event.target===this)closeFoodModal()">
+  <div class="modal-box">
+    <h2 id="modal-title">Add Food</h2>
+    <input type="hidden" id="modal-food-id"/>
+    <div class="modal-form">
+      <label>Food Name<input type="text" id="mf-name" placeholder="e.g. Chicken Breast"/></label>
+      <label>Calories (per 100g)<input type="number" id="mf-cal" min="0" step="0.1" placeholder="165"/></label>
+      <label>Protein g (per 100g)<input type="number" id="mf-pro" min="0" step="0.1" placeholder="31"/></label>
+      <label>Carbs g (per 100g)<input type="number" id="mf-carb" min="0" step="0.1" placeholder="0"/></label>
+      <label>Fat g (per 100g)<input type="number" id="mf-fat" min="0" step="0.1" placeholder="3.6"/></label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeFoodModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveFood()">Save Food</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
